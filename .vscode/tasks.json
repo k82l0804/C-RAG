@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "env": {
+            "PATH": "${env:HOME}/.nvm/versions/node/v20.19.0/bin:${env:PATH}"
+        }
+    },
+    "tasks": [
+        {
+            "label": "npm: compile",
+            "type": "shell",
+            "command": "npx tsc -p ./",
+            "problemMatcher": "$tsc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "npm: watch",
+            "type": "shell",
+            "command": "npx tsc -watch -p ./",
+            "problemMatcher": "$tsc-watch",
+            "isBackground": true
+        },
+        {
+            "label": "Build Webview",
+            "type": "shell",
+            "command": "cd webview && npm run build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Full Build",
+            "dependsOn": [
+                "npm: compile",
+                "Build Webview"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test/**
+src/**
+webview/src/**
+webview/node_modules/**
+webview/*.json
+webview/*.ts
+webview/*.html
+.gitignore
+*.map
+*.ts
+!*.d.ts
+!out/**
+!webview/dist/**
+!media/**
+!models/**
+!node_modules/**

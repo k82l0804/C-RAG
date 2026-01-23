@@ -1,0 +1,178 @@
+{
+    "name": "c-rag",
+    "displayName": "C-RAG",
+    "description": "Contextual RAG - VS Code extension providing semantic code search and retrieval-augmented generation",
+    "version": "0.1.2",
+    "publisher": "local",
+    "license": "MIT",
+    "bin": {
+        "c-rag-mcp": "./out/mcp/mcp-stdio.js"
+    },
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other",
+        "Machine Learning"
+    ],
+    "keywords": [
+        "rag",
+        "semantic-search",
+        "code-search",
+        "mcp",
+        "embeddings"
+    ],
+    "activationEvents": [
+        "*"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "c-rag-sidebar",
+                    "title": "C-RAG",
+                    "icon": "media/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "c-rag-sidebar": [
+                {
+                    "type": "webview",
+                    "id": "c-rag.sidebarView",
+                    "name": "C-RAG",
+                    "contextualTitle": "Contextual RAG"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "c-rag.openSidebar",
+                "title": "C-RAG: Open Sidebar"
+            },
+            {
+                "command": "c-rag.startIndex",
+                "title": "C-RAG: Start Indexing"
+            },
+            {
+                "command": "c-rag.stopIndex",
+                "title": "C-RAG: Stop Indexing"
+            },
+            {
+                "command": "c-rag.openSettings",
+                "title": "C-RAG: Open Settings"
+            },
+            {
+                "command": "c-rag.showStatus",
+                "title": "C-RAG: Show Status"
+            }
+        ],
+        "configuration": {
+            "title": "C-RAG",
+            "properties": {
+                "c-rag.mcp.port": {
+                    "type": "number",
+                    "default": 3847,
+                    "description": "Port for the MCP HTTP/SSE server"
+                },
+                "c-rag.mcp.autoStart": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Automatically start the MCP server on activation"
+                },
+                "c-rag.embeddings.provider": {
+                    "type": "string",
+                    "enum": [
+                        "builtin",
+                        "onnx",
+                        "http",
+                        "ollama"
+                    ],
+                    "default": "builtin",
+                    "description": "Embedding provider to use"
+                },
+                "c-rag.embeddings.model": {
+                    "type": "string",
+                    "default": "all-MiniLM-L6-v2",
+                    "description": "Embedding model name"
+                },
+                "c-rag.embeddings.httpUrl": {
+                    "type": "string",
+                    "default": "",
+                    "description": "URL for HTTP embedding provider"
+                },
+                "c-rag.thinking.provider": {
+                    "type": "string",
+                    "enum": [
+                        "http",
+                        "ollama"
+                    ],
+                    "default": "http",
+                    "description": "Thinking/Chat model provider"
+                },
+                "c-rag.thinking.baseUrl": {
+                    "type": "string",
+                    "default": "http://localhost:8080/v1",
+                    "description": "Base URL for thinking model API"
+                },
+                "c-rag.thinking.model": {
+                    "type": "string",
+                    "default": "gpt-oss-120b",
+                    "description": "Thinking model name"
+                },
+                "c-rag.indexing.profile": {
+                    "type": "string",
+                    "enum": [
+                        "FAST",
+                        "PRECISE",
+                        "CUSTOM"
+                    ],
+                    "default": "FAST",
+                    "description": "Indexing profile - FAST for quick iteration, PRECISE for production quality"
+                },
+                "c-rag.logging.level": {
+                    "type": "string",
+                    "enum": [
+                        "debug",
+                        "info",
+                        "warn",
+                        "error"
+                    ],
+                    "default": "info",
+                    "description": "Logging verbosity level"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile && npm run build:webview",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "build:webview": "cd webview && npm run build",
+        "dev:webview": "cd webview && npm run dev",
+        "lint": "eslint src --ext ts",
+        "package": "vsce package --allow-star-activation"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.85.0",
+        "@typescript-eslint/eslint-plugin": "^6.15.0",
+        "@typescript-eslint/parser": "^6.15.0",
+        "esbuild": "^0.27.2",
+        "eslint": "^8.56.0",
+        "typescript": "^5.3.3"
+    },
+    "dependencies": {
+        "@huggingface/transformers": "^3.8.1",
+        "@lancedb/lancedb": "^0.23.0",
+        "@modelcontextprotocol/sdk": "^1.25.3",
+        "apache-arrow": "^18.1.0",
+        "cors": "^2.8.5",
+        "express": "^4.22.1",
+        "gpt-tokenizer": "^3.4.0",
+        "yaml": "^2.8.2"
+    }
+}

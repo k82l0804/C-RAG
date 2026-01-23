@@ -1,0 +1,44 @@
+.index-controls {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+}
+
+.control-button {
+    flex: 1;
+    padding: 6px 12px;
+    border: 1px solid var(--vscode-button-border, transparent);
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: var(--vscode-font-family);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.control-button.update {
+    background-color: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+}
+
+.control-button.update:hover {
+    background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.control-button.new {
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+.control-button.new:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+.control-button.cancel {
+    background-color: var(--vscode-inputValidation-errorBackground, #5a1d1d);
+    color: var(--vscode-inputValidation-errorForeground, #fff);
+    border-color: var(--vscode-inputValidation-errorBorder, #be1100);
+}
+
+.control-button.cancel:hover {
+    opacity: 0.9;
+}

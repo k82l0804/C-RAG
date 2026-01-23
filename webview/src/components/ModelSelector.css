@@ -1,0 +1,36 @@
+.model-selector {
+    padding: 8px 12px;
+    border-top: 1px solid var(--vscode-widget-border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.selector-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.selector-row label {
+    font-size: 11px;
+    opacity: 0.7;
+    min-width: 70px;
+}
+
+.selector-row select {
+    flex: 1;
+    padding: 4px 8px;
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 4px;
+    background-color: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    font-size: 11px;
+    font-family: var(--vscode-font-family);
+    cursor: pointer;
+    outline: none;
+}
+
+.selector-row select:focus {
+    border-color: var(--vscode-focusBorder);
+}
